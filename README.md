@@ -1,8 +1,8 @@
 # AtlaSent Policies
 
-Open-source starter policies for [AtlaSent](https://atlasent.io): execution-time
-authorization for deploys, data exports, payments, privileged access and AI agent
-tool calls.
+Open-source starter policies for [AtlaSent](https://www.atlasent.io), authorization
+infrastructure for consequential actions: deploys, data exports, payments,
+privileged access and AI agent tool calls.
 
 Each policy is a YAML file in the format `atlasent-policy` plans and applies, with
 a test suite that runs against the real AtlaSent rule engine. Copy one into your own
@@ -23,24 +23,30 @@ a test suite that runs against the real AtlaSent rule engine. Copy one into your
 ```sh
 cp atlasent-policies/policies/production.deploy.* your-repo/policies/
 
-npx github:Atlasent/atlasent-policies validate policies   # schema + lint, offline
-npx github:Atlasent/atlasent-policies test policies       # run the test cases, offline
-npx github:Atlasent/atlasent-policies plan policies       # diff against what's live (needs ATLASENT_API_KEY)
-npx github:Atlasent/atlasent-policies apply policies      # publish (usually from CI on merge)
+npx github:AtlaSent/atlasent-policies validate policies   # schema + lint, offline
+npx github:AtlaSent/atlasent-policies test policies       # run the test cases, offline
+npx github:AtlaSent/atlasent-policies plan policies       # diff against what's live (needs ATLASENT_API_KEY)
+npx github:AtlaSent/atlasent-policies apply policies      # publish (usually from CI on merge)
 ```
 
 The CLI (`atlasent-policy`) ships in this repo as one bundled file,
 [`dist/atlasent-policy.mjs`](dist/atlasent-policy.mjs), so there is nothing else to install. It needs
-Node 20+. Its source is in [`cli/`](cli/). Pin a tag (`github:Atlasent/atlasent-policies#v1`) for reproducible runs.
+Node 20+. Its source is in [`cli/`](cli/). Pin a tag (`github:AtlaSent/atlasent-policies#v1`) for reproducible runs.
 
 In CI, the action in this repo runs `plan` on pull requests and `apply` on merge:
 
 ```yaml
-- uses: Atlasent/atlasent-policies/actions/policy@v1
+- uses: AtlaSent/atlasent-policies/actions/policy@v1
   with:
     mode: plan                     # or: check (offline), apply
     api_key: ${{ secrets.ATLASENT_POLICY_READ_KEY }}
 ```
+
+`validate` and `test` run offline with no account. `plan`, `apply` and `pull` need an
+AtlaSent API key with the scopes listed in the guide. Plans, including a free cloud
+allowance, are on the [pricing page](https://www.atlasent.io/pricing). In the AtlaSent
+console you can also start from a packaged protected action instead of writing policy
+from scratch.
 
 The full workflow, CI setup and file format are in the
 [policy-as-code guide](docs/policy-as-code.md).
