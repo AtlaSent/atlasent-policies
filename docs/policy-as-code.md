@@ -22,7 +22,7 @@ your-repo/
 ## A policy file
 
 ```yaml
-# yaml-language-server: $schema=https://raw.githubusercontent.com/AtlaSent/atlasent-policies/main/schema/policy.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Atlasent/atlasent-policies/main/schema/policy.schema.json
 action_type: production.deploy
 description: Two approvals, business hours only, no deploys over the holidays.
 rules:
