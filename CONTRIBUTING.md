@@ -41,7 +41,7 @@ expect for each are the most useful part: they become the test suite.
 
 The `atlasent-policy` CLI lives in `cli/src` and is bundled into
 `dist/atlasent-policy.mjs`, which is committed so the GitHub Action and
-`npx github:Atlasent/atlasent-policies` work with no install.
+`npx github:AtlaSent/atlasent-policies` work with no install.
 
 ```sh
 npm ci

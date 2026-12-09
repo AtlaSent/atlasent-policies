@@ -22,7 +22,7 @@ your-repo/
 ## A policy file
 
 ```yaml
-# yaml-language-server: $schema=https://raw.githubusercontent.com/Atlasent/atlasent-policies/main/schema/policy.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/AtlaSent/atlasent-policies/main/schema/policy.schema.json
 action_type: production.deploy
 description: Two approvals, business hours only, no deploys over the holidays.
 rules:
@@ -45,7 +45,7 @@ rules:
 ```
 
 - **One file per action type.** `action_type` is the action class slug. The action class must exist first (console → Action classes, or `POST /v1-action-classes`); `plan` tells you if it doesn't.
-- **`rules` is the runtime rule object** — the same one the engine evaluates, not a separate language. Gate order and semantics: see the rule engine in `@atlasent/sdk` (`rules.ts`).
+- **`rules` is the runtime rule object** — the same one the engine evaluates, not a separate language. Gate order and semantics: see the copy of the rule engine bundled in this repo, [`cli/src/engine/rules.ts`](../cli/src/engine/rules.ts).
 - **The first line enables autocomplete and inline errors** in VS Code (with the Red Hat YAML extension) and other editors that read `yaml-language-server` schema hints.
 - **Unknown keys are errors.** The engine ignores fields it doesn't know, so a typo like `deny_actor` would silently drop a control. `validate` rejects it; so does the schema.
 - **Approvals in `rules` are counted from the request.** `require_approvals` reads `context.approvers`, which the caller sends. For production gates, back it with platform-verified approval: set `requires_human_approval` / `requires_independent_approval` on the action class, or require signed approval artifacts, so a caller can't approve itself by sending a list.
@@ -63,7 +63,7 @@ rules:
 | `atlasent-policy pull [--out dir]` | read | Download live policies as YAML (adopting existing policies). |
 | `atlasent-policy convert [dir]` | no | Rewrite JSON policy/test files as YAML (or back with `--to json`). |
 
-Run any command with `npx github:Atlasent/atlasent-policies <command>`: the CLI is bundled in this repo, so there is nothing to install beyond Node 20+. Set `ATLASENT_API_KEY` for `plan`, `apply` and `pull`. `ATLASENT_BASE_URL` defaults to `https://api.atlasent.io/functions/v1`.
+Run any command with `npx github:AtlaSent/atlasent-policies <command>`: the CLI is bundled in this repo, so there is nothing to install beyond Node 20+. Set `ATLASENT_API_KEY` for `plan`, `apply` and `pull`. `ATLASENT_BASE_URL` defaults to `https://api.atlasent.io/functions/v1`.
 
 ### `plan`
 
@@ -113,7 +113,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: atlasent
-        uses: Atlasent/atlasent-policies/actions/policy@v1
+        uses: AtlaSent/atlasent-policies/actions/policy@v1
         with:
           mode: plan
           api_key: ${{ secrets.ATLASENT_POLICY_READ_KEY }}   # policy:read
@@ -143,7 +143,7 @@ jobs:
     environment: production      # add required reviewers here if your plan allows
     steps:
       - uses: actions/checkout@v4
-      - uses: Atlasent/atlasent-policies/actions/policy@v1
+      - uses: AtlaSent/atlasent-policies/actions/policy@v1
         with:
           mode: apply
           api_key: ${{ secrets.ATLASENT_POLICY_WRITE_KEY }}  # policy:write
