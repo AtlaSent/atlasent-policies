@@ -9,6 +9,12 @@ a test suite that runs against the real AtlaSent rule engine. Copy one into your
 `policies/` directory, edit it for your organization, and ship it with the same
 `plan` on PR / `apply` on merge loop you use for infrastructure.
 
+## Try before applying
+
+Run the [Approval Tester](https://www.atlasent.io/approval-tester?utm_source=policies&utm_medium=readme) to explore approval-rule behavior, or browse the [free toolkit](https://www.atlasent.io/free-tools?utm_source=policies&utm_medium=readme). Use the [public documentation](https://docs.atlasent.io) to configure and test your organization's own policy.
+
+A starter policy is a template, not an approved organizational control, a compliance certification, or a deployed enforcement gate. Review its applicability, obtain the required organizational approvals, and validate the actual execution path before enabling protection. Passing a local test does not establish production coverage.
+
 | Policy | What it enforces |
 |---|---|
 | [`production.deploy`](policies/production.deploy.yaml) | Two fresh approvals incl. security, weekdays only, no deploys during a freeze |
