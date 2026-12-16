@@ -1,0 +1,14 @@
+# Weekly version updates for the actions used by CI and by the published
+# composite action (actions/policy). Updates arrive as reviewed pull requests.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /actions/policy
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns: ["*"]
