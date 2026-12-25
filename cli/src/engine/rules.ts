@@ -116,6 +116,17 @@ export interface RuleEvalResult {
    * re-point when a bundle is reordered.
    */
   matched_template?: string;
+  /**
+   * The decision a TEMPLATE returned, set only on the two template return
+   * paths of `evaluateRules`, named or unnamed. Absent when an earlier stage
+   * decided (deny, escalate and hold lists, the allow list, risk thresholds),
+   * when a template's change window denied, and on NO_TEMPLATE_MATCH. It lets
+   * a caller tell a template's `hold` from a `hold` an earlier stage returned
+   * before the templates (and any later restriction) ran, so an approval can
+   * be allowed to release only a hold a template decided. Not part of any
+   * evaluate response.
+   */
+  template_decision?: Decision;
 }
 
 // ─── Expression language ────────────────────────────────────────────
@@ -1248,6 +1259,10 @@ export function evaluateRules(
       // consumer downstream and silently violating this field's own
       // documented "absent for an unnamed template" rule.
       if (typeof tmpl.name === "string") base.matched_template = tmpl.name;
+      // Same reasoning: only a template that RETURNS claims the decision. A
+      // template whose change window denies returns its own deny result
+      // instead, which carries no template_decision.
+      base.template_decision = tmpl.decision as Decision;
 
       if (!tmpl.when) {
         if (DECISION_VALUES.includes(tmpl.decision as Decision)) {
